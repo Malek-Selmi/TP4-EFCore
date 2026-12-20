@@ -5,12 +5,12 @@ using Microsoft.EntityFrameworkCore;
 
 public class MovieController : Controller
 {
-    private readonly ApplicationDbContext _db;
+    private readonly CatalogDbContext _db;
     private readonly RentalDbContext _rental;
     private readonly RentalService _rentalService;
     private readonly ReviewService _reviews;
 
-    public MovieController(ApplicationDbContext db, RentalDbContext rental,
+    public MovieController(CatalogDbContext db, RentalDbContext rental,
                            RentalService rentalService, ReviewService reviews)
     {
         _db = db;

@@ -1,14 +1,16 @@
+using System.Text.Json;
 using CinemaApp.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Text.Json;
-public class ApplicationDbContext : DbContext
+
+namespace CinemaApp.Models;
+
+public class CatalogDbContext : DbContext
 {
-    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+    public CatalogDbContext(DbContextOptions<CatalogDbContext> options)
         : base(options) { }
 
     public DbSet<Movie> Movies => Set<Movie>();
     public DbSet<Genre> Genres => Set<Genre>();
-    // Pas de DbSet<Customer> ici : Customer appartient à RentalDbContext
 
     protected override void OnModelCreating(ModelBuilder mb)
     {
@@ -34,41 +36,5 @@ public class ApplicationDbContext : DbContext
             new Movie { Id = 1, Name = "Inception",    GenreId = scienceFiction, IsAvailable = true },
             new Movie { Id = 2, Name = "Gladiator",    GenreId = action,         IsAvailable = true },
             new Movie { Id = 3, Name = "Interstellar", GenreId = scienceFiction, IsAvailable = true });
-
-}
-}
-
-public class RentalDbContext : DbContext
-{
-    public RentalDbContext(DbContextOptions<RentalDbContext> options) : base(options) { }
-
-    public DbSet<MembershipType> MembershipTypes => Set<MembershipType>();
-    public DbSet<Customer> Customers => Set<Customer>();
-    public DbSet<Rental> Rentals => Set<Rental>();
-
-    protected override void OnModelCreating(ModelBuilder mb)
-    {
-        mb.HasDefaultSchema("rental");
-
-        mb.Entity<Customer>()
-          .HasOne(c => c.MembershipType)
-          .WithMany()
-          .HasForeignKey(c => c.MembershipTypeId)
-          .OnDelete(DeleteBehavior.Restrict);
-
-        mb.Entity<Rental>()
-          .HasOne(r => r.Customer)
-          .WithMany(c => c.Rentals)
-          .HasForeignKey(r => r.CustomerId)
-          .OnDelete(DeleteBehavior.Restrict);
-
-        mb.Entity<MembershipType>().HasData(
-            new MembershipType { Id = 1, Name = "Standard", DiscountPercent = 0 },
-            new MembershipType { Id = 2, Name = "Premium",  DiscountPercent = 10 },
-            new MembershipType { Id = 3, Name = "Gold",     DiscountPercent = 20 });
-
-        mb.Entity<Customer>().HasData(
-            new Customer { Id = 1, Name = "Amal Ben Salah",   Email = "amal@example.com",    MembershipTypeId = 2 },
-            new Customer { Id = 2, Name = "Youssef Trabelsi", Email = "youssef@example.com", MembershipTypeId = 1 });
-            }
+    }
 }

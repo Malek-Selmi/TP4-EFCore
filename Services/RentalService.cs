@@ -3,10 +3,10 @@ using Microsoft.EntityFrameworkCore;
 
 public class RentalService
 {
-    private readonly ApplicationDbContext _catalog;
+    private readonly CatalogDbContext _catalog;
     private readonly RentalDbContext _rental;
 
-    public RentalService(ApplicationDbContext catalog, RentalDbContext rental)
+    public RentalService(CatalogDbContext catalog, RentalDbContext rental)
     {
         _catalog = catalog;
         _rental = rental;
