@@ -1,0 +1,42 @@
+@model Customer
+
+<h2>Nouveau client</h2>
+
+<form asp-action="Create" method="post">
+    @if (ViewBag.Errors != null)
+    {
+        <div class="text-danger">
+            <ul>
+                @foreach (string error in ViewBag.Errors)
+                {
+                    <li>@error</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <div class="form-group">
+        <label asp-for="Name" class="control-label">Nom</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Email" class="control-label">Email</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="MembershipTypeId" class="control-label">Type d'abonnement</label>
+        <select asp-for="MembershipTypeId" class="form-control" asp-items="@ViewBag.Memberships"></select>
+        <span asp-validation-for="MembershipTypeId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Créer</button>
+    <a asp-action="Index" class="btn btn-link mt-2">Retour</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

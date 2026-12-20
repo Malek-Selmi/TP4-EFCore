@@ -1,0 +1,25 @@
+@model IEnumerable<Movie>
+
+<h2>Films</h2>
+<p><a asp-action="Create" class="btn btn-primary">Nouveau film</a></p>
+
+<table class="table">
+    <thead>
+        <tr><th>Nom</th><th>Genre</th><th>Disponible</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Genre?.Name</td>
+            <td>@(item.IsAvailable ? "Oui" : "Non")</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id">Détails</a> |
+                <a asp-action="Edit"    asp-route-id="@item.Id">Modifier</a> |
+                <a asp-action="Delete"  asp-route-id="@item.Id">Supprimer</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

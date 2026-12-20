@@ -1,0 +1,14 @@
+@model IEnumerable<Genre>
+
+<h2>Genres</h2>
+<p><a asp-action="Create" class="btn btn-primary">Nouveau genre</a></p>
+
+<table class="table">
+    <thead><tr><th>Nom</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr><td>@item.Name</td></tr>
+    }
+    </tbody>
+</table>
